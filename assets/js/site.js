@@ -2,37 +2,36 @@
 (function () {
   "use strict";
 
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
   /* ---- Mobile navigation ---- */
   var toggle = document.querySelector(".nav-toggle");
   if (toggle) {
+    var close = function () {
+      document.body.classList.remove("nav-open");
+      toggle.setAttribute("aria-expanded", "false");
+    };
     toggle.addEventListener("click", function () {
       var open = document.body.classList.toggle("nav-open");
       toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.body.classList.contains("nav-open")) {
-        document.body.classList.remove("nav-open");
-        toggle.setAttribute("aria-expanded", "false");
-        toggle.focus();
-      }
+      if (e.key === "Escape" && document.body.classList.contains("nav-open")) { close(); toggle.focus(); }
     });
+    window.addEventListener("resize", function () { if (window.innerWidth > 820) { close(); } });
   }
 
-  /* ---- Hero word rotator ---- */
-  var rotator = document.querySelector("[data-rotator]");
-  if (rotator && !reduceMotion) {
-    var words = rotator.querySelectorAll("span");
-    var i = 0;
-    if (words.length > 1) {
-      setInterval(function () {
-        words[i].classList.remove("is-active");
-        i = (i + 1) % words.length;
-        words[i].classList.add("is-active");
-      }, 1900);
-    }
-  }
+  /* ---- Phase carousel arrows ---- */
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-carousel]"), function (root) {
+    var track = root.querySelector(".carousel__track");
+    var card = track && track.querySelector(".phase-card");
+    if (!track || !card) { return; }
+    var step = function () { return card.getBoundingClientRect().width + 20; };
+    Array.prototype.forEach.call(root.querySelectorAll("[data-dir]"), function (btn) {
+      btn.addEventListener("click", function () {
+        track.scrollBy({ left: Number(btn.getAttribute("data-dir")) * step(), behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    });
+  });
 
   /* ---- Footer year ---- */
   var year = document.querySelector("[data-year]");
@@ -73,7 +72,6 @@
     button.textContent = "Sending…";
 
     var data = new FormData(form);
-    // Combine checked services into one readable line for the notification email.
     var picked = data.getAll("services");
     data.delete("services");
     data.append("services", picked.length ? picked.join("; ") : "(none selected)");
