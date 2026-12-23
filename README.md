@@ -10,7 +10,7 @@ Plain HTML, CSS, and JavaScript. No build step, no frameworks, no dependencies.
 index.html              Home
 services/index.html     Services
 high-impact-practices/index.html  What are HIPs?
-team/index.html         Team
+team/index.html         Redirect to About (Team was merged into About)
 about/index.html        About
 contact/index.html      Contact form (saves to a Google Sheet through Apps Script)
 404.html                Not-found page
