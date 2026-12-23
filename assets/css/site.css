@@ -352,7 +352,7 @@ p { margin: 0; }
 
 /* ---------- December 23, 2026 update ---------- */
 .nav { gap: 24px; }
-.nav__links { gap: 26px; }
+.nav__links { gap: 26px; white-space: nowrap; }
 .btn--nav { height: 44px; padding: 0 20px; font-size: 15px; white-space: nowrap; }
 .btn--glass { background: rgba(255, 255, 255, 0.16); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.55); }
 .btn--glass:hover { background: rgba(255, 255, 255, 0.28); }
