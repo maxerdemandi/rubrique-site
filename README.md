@@ -9,9 +9,10 @@ Plain HTML, CSS, and JavaScript. No build step, no frameworks, no dependencies.
 ```
 index.html              Home
 services/index.html     Services
+high-impact-practices/index.html  What are HIPs?
 team/index.html         Team
 about/index.html        About
-contact/index.html      Contact form (Formspree)
+contact/index.html      Contact form (saves to a Google Sheet through Apps Script)
 404.html                Not-found page
 assets/css/site.css     All styles (palette variables at the top)
 assets/js/site.js       Mobile menu, phase carousel arrows, form submit
@@ -24,8 +25,8 @@ robots.txt, sitemap.xml SEO basics
 
 ## Deploy
 
-See **DEPLOY.md** for the full, step-by-step guide (GitHub Pages, Squarespace DNS, Google Workspace email, HTTPS, Formspree).
+See **DEPLOY.md** for the full, step-by-step guide (GitHub Pages, Squarespace DNS, Google Workspace email, HTTPS).
 
 ## Edit
 
-Edit any file on GitHub (pencil icon) and commit; the live site updates in about a minute. The header and footer are repeated in every page, so navigation changes need to be made in all six HTML files.
+Edit any file on GitHub (pencil icon) and commit; the live site updates in about a minute. The header and footer are repeated in every page, so navigation changes need to be made in all eight HTML files.

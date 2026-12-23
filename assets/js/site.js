@@ -59,9 +59,24 @@
 
   form.addEventListener("submit", function (e) {
     var action = form.getAttribute("action") || "";
-    if (action.indexOf("YOUR_FORM_ID") !== -1) {
+    // Until the Google Apps Script address is added in contact/index.html, open the
+    // visitor's email app with their answers filled in, so no inquiry is lost.
+    if (action.indexOf("https://script.google.com/") !== 0) {
       e.preventDefault();
-      setStatus("This form is not connected yet. Please email hello@rubrique.co.", false);
+      var d = new FormData(form);
+      var lines = [
+        "Name: " + d.get("first_name") + " " + d.get("last_name"),
+        "Email: " + d.get("email"),
+        "Phone: " + (d.get("phone") || "-"),
+        "Organization: " + d.get("organization"),
+        "Role: " + (d.get("role") || "-"),
+        "Interested in: " + (d.getAll("services").join("; ") || "-"),
+        "Budget: " + (d.get("budget") || "-"),
+        "", d.get("message")
+      ];
+      window.location.href = "mailto:hello@rubrique.co?subject=" + encodeURIComponent("New inquiry from rubrique.co") +
+        "&body=" + encodeURIComponent(lines.join("\r\n"));
+      setStatus("Your email app should open with your answers filled in. If it does not, please write to hello@rubrique.co.", true);
       return;
     }
     if (!window.fetch || !window.FormData) { return; } // fall back to a normal POST
@@ -76,21 +91,19 @@
     data.delete("services");
     data.append("services", picked.length ? picked.join("; ") : "(none selected)");
 
-    fetch(action, { method: "POST", body: data, headers: { Accept: "application/json" } })
-      .then(function (res) {
-        if (res.ok) {
+    // URL-encoded and with no custom headers, so the browser sends it straight to Apps Script.
+    fetch(action, { method: "POST", body: new URLSearchParams(data) })
+      .then(function (res) { return res.json(); })
+      .then(function (out) {
+        if (out && out.ok) {
           form.reset();
           setStatus("Thank you. We received your note and will reply within 48 hours.", true);
         } else {
-          return res.json().then(function (j) {
-            var msg = (j && j.errors && j.errors.map(function (x) { return x.message; }).join(" ")) ||
-              "Something went wrong. Please email hello@rubrique.co.";
-            setStatus(msg, false);
-          });
+          setStatus("Something went wrong. Please email hello@rubrique.co.", false);
         }
       })
       .catch(function () {
-        setStatus("Network error. Please try again or email hello@rubrique.co.", false);
+        setStatus("We could not confirm your note was sent. Please email hello@rubrique.co.", false);
       })
       .then(function () {
         button.disabled = false;
