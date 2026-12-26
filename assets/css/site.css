@@ -450,3 +450,6 @@ p { margin: 0; }
   .cs-stat .cs-stat__num { font-size: 40px; line-height: 44px; }
   .cs-cta .btn, .cs-actions .btn { height: auto; min-height: 48px; padding: 12px 24px; text-align: center; line-height: 1.25; }
 }
+
+/* December 26, 2026: modular-phase note */
+.phase-note { margin: 16px auto 0; max-width: 820px; font-size: 17px; line-height: 26px; color: var(--ink-3); }
