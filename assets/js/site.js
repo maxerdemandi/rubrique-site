@@ -111,3 +111,79 @@
       });
   });
 })();
+
+/* ---- Report download form (case studies) ----
+   Download buttons reveal a short form. On submit, the answers go to the same Google Sheet
+   as the contact form (marked "Report download"), then the PDF downloads. The download never
+   waits on the sheet for more than a few seconds. */
+(function () {
+  var forms = document.querySelectorAll("form[data-report-form]");
+  if (!forms.length) { return; }
+
+  Array.prototype.forEach.call(forms, function (form) {
+    var box = form.closest(".report-dl");
+    var openers = document.querySelectorAll('[data-report-open][href="#' + box.id + '"]');
+    var status = form.querySelector(".form__status");
+    var button = form.querySelector('button[type="submit"]');
+    var file = form.getAttribute("data-file");
+    var report = form.getAttribute("data-report") || "Case study report";
+
+    // Hidden until a download button is clicked (stays visible if JavaScript is off).
+    box.hidden = true;
+    Array.prototype.forEach.call(openers, function (a) {
+      a.addEventListener("click", function (e) {
+        e.preventDefault();
+        box.hidden = false;
+        box.scrollIntoView({ behavior: "smooth", block: "start" });
+        var first = form.querySelector('input[name="full_name"]');
+        if (first) { setTimeout(function () { first.focus({ preventScroll: true }); }, 350); }
+      });
+    });
+
+    function startDownload() {
+      var a = document.createElement("a");
+      a.href = file; a.setAttribute("download", ""); a.rel = "noopener";
+      document.body.appendChild(a); a.click(); a.remove();
+      status.className = "form__status is-ok";
+      status.innerHTML = 'Thank you. Your download should start now. If it does not, <a href="' + file + '" download>download the report here</a>.';
+      form.reset();
+      button.disabled = false;
+      button.textContent = "Download report";
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.reportValidity()) { return; }
+      var d = new FormData(form);
+      if (d.get("website")) { return; } // honeypot
+
+      var name = String(d.get("full_name") || "").trim().replace(/\s+/g, " ");
+      var cut = name.lastIndexOf(" ");
+      var data = new URLSearchParams();
+      data.append("first_name", cut > 0 ? name.slice(0, cut) : name);
+      data.append("last_name", cut > 0 ? name.slice(cut + 1) : "-");
+      data.append("email", d.get("email"));
+      data.append("organization", d.get("organization"));
+      data.append("phone", "");
+      data.append("role", "");
+      data.append("services", "Report download");
+      data.append("budget", "");
+      data.append("message", "Report download: " + report);
+      data.append("website", "");
+
+      button.disabled = true;
+      button.textContent = "Preparing…";
+      if (window.gtag) { window.gtag("event", "report_download", { report_name: report }); }
+
+      var done = false;
+      function finish() { if (!done) { done = true; startDownload(); } }
+      setTimeout(finish, 4000);
+      var action = form.getAttribute("action") || "";
+      if (window.fetch && action.indexOf("https://script.google.com/") === 0) {
+        fetch(action, { method: "POST", body: data }).then(finish, finish);
+      } else {
+        finish();
+      }
+    });
+  });
+})();
