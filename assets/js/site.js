@@ -148,7 +148,7 @@
       status.innerHTML = 'Thank you. Your download should start now. If it does not, <a href="' + file + '" download>download the report here</a>.';
       form.reset();
       button.disabled = false;
-      button.textContent = "Download report";
+      button.textContent = "Submit";
     }
 
     form.addEventListener("submit", function (e) {
