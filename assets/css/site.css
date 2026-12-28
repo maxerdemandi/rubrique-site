@@ -481,3 +481,10 @@ p { margin: 0; }
 .offer--orange h3 { color: #d4570a; }
 .btn--navy { background: var(--navy); }
 .btn--navy:hover { background: #26324f; }
+
+/* Page heroes grow with their text at mid-size widths, so long headlines are never cut off */
+@media (min-width: 821px) and (max-width: 1240px) {
+  .hero--page { height: auto; min-height: 460px; display: flex; align-items: flex-end; }
+  .hero--page .hero__content { position: relative; width: 100%; padding-top: 72px; }
+  .hero--page .hero__title { font-size: 48px; line-height: 52px; }
+}
