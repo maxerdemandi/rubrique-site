@@ -71,10 +71,10 @@
   </select>
 </div>
 </div>
-<div class="field"><label for="f-msg">Tell us about your HIPs and goals <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
+<div class="field"><label for="f-msg">Tell us about your HIP-based programs and goals <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
 <div><button class="btn" type="submit">Send Message</button></div>
 <p class="form__status" role="status" aria-live="polite"></p>
-<p class="form__fine">Fields marked * are required. We use your details only to respond to your inquiry.</p>
+<p class="form__fine">Fields marked * are required.</p>
 </form>
 </div>`;
   document.body.appendChild(dialog);

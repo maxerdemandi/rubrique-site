@@ -471,3 +471,13 @@ p { margin: 0; }
 .has-dialog { overflow: hidden; }
 @media (max-width: 600px) { .contact-box__inner { padding: 24px 20px; } .contact-box__close { top: 14px; right: 14px; } }
 .contact-box .field textarea { min-height: 110px; }
+
+/* ---------- Offerings: gray cards, headings colored to match the icons ----------
+   Heading shades are slightly deeper than the icon tiles so they stay readable on gray. */
+.offers .offer { padding: 32px 26px; }
+.offer--green h3 { color: #00924b; }
+.offer--blue h3 { color: #3f5bea; }
+.offer--red h3 { color: #e02424; }
+.offer--orange h3 { color: #d4570a; }
+.btn--navy { background: var(--navy); }
+.btn--navy:hover { background: #26324f; }
