@@ -37,18 +37,51 @@
   var year = document.querySelector("[data-year]");
   if (year) { year.textContent = new Date().getFullYear(); }
 
-  /* ---- Contact form ---- */
-  var form = document.querySelector("form[data-contact-form]");
-  if (!form) { return; }
+  /* ---- Contact pop-up ----
+     Any link with data-contact-open opens this form in a box over the page. The links point to
+     hello@rubrique.co, so they still work without JavaScript. www.rubrique.co/#contact opens it too
+     (the old /contact/ address forwards there). Edit the title, subtitle, and fields below. */
+  var openers = document.querySelectorAll("[data-contact-open]");
+  if (!openers.length || !window.HTMLDialogElement || !window.fetch) { return; }
 
-  // Pre-select a service when the page is opened as /contact/?interest=diagnostic etc.
-  var params = new URLSearchParams(window.location.search);
-  var interest = params.get("interest");
-  if (interest) {
-    var box = form.querySelector('input[name="services"][data-key="' + interest + '"]');
-    if (box) { box.checked = true; }
-  }
+  var dialog = document.createElement("dialog");
+  dialog.className = "contact-box";
+  dialog.setAttribute("aria-labelledby", "contact-title");
+  dialog.innerHTML = `
+<div class="contact-box__inner">
+<button class="contact-box__close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+<h2 class="h3" id="contact-title" tabindex="-1">Ready to talk about HIPs assessment?</h2>
+<p class="contact-box__sub">Let&rsquo;s start with a free consulting session to learn more about your program and assessment goals. We&rsquo;ll reply within 48 hours.</p>
+<form class="form" action="https://script.google.com/macros/s/AKfycbzQsUJTilfsJrub3YDHWFQ5FPXSAUxHIm3iTvzjhyCp7G7eztbeyuOO3BUVQibQJ0s6/exec" method="POST">
+<div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="form__row">
+  <div class="field"><label for="f-first">First name <span class="req" aria-hidden="true">*</span></label><input id="f-first" name="first_name" type="text" autocomplete="given-name" required></div>
+  <div class="field"><label for="f-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="f-last" name="last_name" type="text" autocomplete="family-name" required></div>
+</div>
+<div class="form__row">
+  <div class="field"><label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+  <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+</div>
+<div class="form__row">
+  <div class="field"><label for="f-org">Institution or organization <span class="req" aria-hidden="true">*</span></label><input id="f-org" name="organization" type="text" autocomplete="organization" required></div>
+  <div class="field"><label for="f-role">Role or title <span class="opt">(optional)</span></label><input id="f-role" name="role" type="text" autocomplete="organization-title"></div>
+</div>
+<fieldset class="field"><legend>What are you most interested in?</legend><div class="checks"><label class="check"><input type="checkbox" name="services" value="Assessment Readiness Diagnostic" data-key="diagnostic"><span>Assessment Readiness Diagnostic</span></label><label class="check"><input type="checkbox" name="services" value="Impact Analysis &amp; Data Story" data-key="impact"><span>Impact Analysis &amp; Data Story</span></label><label class="check"><input type="checkbox" name="services" value="Measurement Design" data-key="strategy"><span>Measurement Design</span></label><label class="check"><input type="checkbox" name="services" value="Impact Monitoring" data-key="monitoring"><span>Impact Monitoring</span></label><label class="check"><input type="checkbox" name="services" value="Signature Program Evaluation" data-key="flagship"><span>Signature Program Evaluation</span></label><label class="check"><input type="checkbox" name="services" value="Keynote, webinar, or workshop" data-key="session"><span>Keynote, webinar, or workshop</span></label><label class="check"><input type="checkbox" name="services" value="Custom package" data-key="custom"><span>Custom package</span></label></div></fieldset>
+<div class="field">
+  <label for="f-budget">Budget range <span class="opt">(optional)</span></label>
+  <select id="f-budget" name="budget">
+    <option value="">Select one</option><option>Under $1,000</option><option>$1,000 to $10,000</option><option>$10,000 to $20,000</option><option>Above $20,000</option><option>I don&rsquo;t have a set budget</option>
+  </select>
+</div>
+<div class="field"><label for="f-msg">Tell us about your HIPs and goals <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
+<div><button class="btn" type="submit">Send Message</button></div>
+<p class="form__status" role="status" aria-live="polite"></p>
+<p class="form__fine">Fields marked * are required. We use your details only to respond to your inquiry.</p>
+</form>
+</div>`;
+  document.body.appendChild(dialog);
 
+  var form = dialog.querySelector("form");
   var status = form.querySelector(".form__status");
   var button = form.querySelector('button[type="submit"]');
 
@@ -56,35 +89,35 @@
     status.textContent = msg;
     status.className = "form__status " + (ok ? "is-ok" : "is-err");
   }
+  function openBox() {
+    document.body.classList.remove("nav-open");
+    if (toggle) { toggle.setAttribute("aria-expanded", "false"); }
+    if (!button.disabled) { status.textContent = ""; }
+    if (!dialog.open) { dialog.showModal(); }
+    dialog.scrollTop = 0;
+    dialog.querySelector("#contact-title").focus({ preventScroll: true });
+    document.documentElement.classList.add("has-dialog");
+  }
+  Array.prototype.forEach.call(openers, function (a) {
+    a.setAttribute("aria-haspopup", "dialog");
+    a.addEventListener("click", function (e) { e.preventDefault(); openBox(); });
+  });
+  dialog.querySelector(".contact-box__close").addEventListener("click", function () { dialog.close(); });
+  // A press on the dimmed page closes the box; answers stay filled in if it is reopened.
+  dialog.addEventListener("mousedown", function (e) { if (e.target === dialog) { dialog.close(); } });
+  dialog.addEventListener("close", function () {
+    document.documentElement.classList.remove("has-dialog");
+    if (window.location.hash === "#contact") { history.replaceState(null, "", window.location.pathname + window.location.search); }
+  });
+  function fromHash() { if (window.location.hash === "#contact") { openBox(); } }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
 
   form.addEventListener("submit", function (e) {
-    var action = form.getAttribute("action") || "";
-    // Until the Google Apps Script address is added in contact/index.html, open the
-    // visitor's email app with their answers filled in, so no inquiry is lost.
-    if (action.indexOf("https://script.google.com/") !== 0) {
-      e.preventDefault();
-      var d = new FormData(form);
-      var lines = [
-        "Name: " + d.get("first_name") + " " + d.get("last_name"),
-        "Email: " + d.get("email"),
-        "Phone: " + (d.get("phone") || "-"),
-        "Organization: " + d.get("organization"),
-        "Role: " + (d.get("role") || "-"),
-        "Interested in: " + (d.getAll("services").join("; ") || "-"),
-        "Budget: " + (d.get("budget") || "-"),
-        "", d.get("message")
-      ];
-      window.location.href = "mailto:hello@rubrique.co?subject=" + encodeURIComponent("New inquiry from rubrique.co") +
-        "&body=" + encodeURIComponent(lines.join("\r\n"));
-      setStatus("Your email app should open with your answers filled in. If it does not, please write to hello@rubrique.co.", true);
-      return;
-    }
-    if (!window.fetch || !window.FormData) { return; } // fall back to a normal POST
-
     e.preventDefault();
     button.disabled = true;
     var original = button.textContent;
-    button.textContent = "Sending…";
+    button.textContent = "Sending\u2026";
 
     var data = new FormData(form);
     var picked = data.getAll("services");
@@ -92,7 +125,7 @@
     data.append("services", picked.length ? picked.join("; ") : "(none selected)");
 
     // URL-encoded and with no custom headers, so the browser sends it straight to Apps Script.
-    fetch(action, { method: "POST", body: new URLSearchParams(data) })
+    fetch(form.getAttribute("action"), { method: "POST", body: new URLSearchParams(data) })
       .then(function (res) { return res.json(); })
       .then(function (out) {
         if (out && out.ok) {
