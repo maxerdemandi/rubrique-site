@@ -55,23 +55,21 @@
 <form class="form" action="https://script.google.com/macros/s/AKfycbzQsUJTilfsJrub3YDHWFQ5FPXSAUxHIm3iTvzjhyCp7G7eztbeyuOO3BUVQibQJ0s6/exec" method="POST">
 <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
 <div class="form__row">
-  <div class="field"><label for="f-first">First name <span class="req" aria-hidden="true">*</span></label><input id="f-first" name="first_name" type="text" autocomplete="given-name" required></div>
-  <div class="field"><label for="f-last">Last name <span class="req" aria-hidden="true">*</span></label><input id="f-last" name="last_name" type="text" autocomplete="family-name" required></div>
-</div>
-<div class="form__row">
+  <div class="field"><label for="f-name">Full name <span class="req" aria-hidden="true">*</span></label><input id="f-name" name="full_name" type="text" autocomplete="name" required></div>
   <div class="field"><label for="f-email">Work email <span class="req" aria-hidden="true">*</span></label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-  <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
 </div>
 <div class="form__row">
-  <div class="field"><label for="f-org">Institution or organization <span class="req" aria-hidden="true">*</span></label><input id="f-org" name="organization" type="text" autocomplete="organization" required></div>
+  <div class="field"><label for="f-org">Organization <span class="req" aria-hidden="true">*</span></label><input id="f-org" name="organization" type="text" autocomplete="organization" required></div>
   <div class="field"><label for="f-role">Role or title <span class="opt">(optional)</span></label><input id="f-role" name="role" type="text" autocomplete="organization-title"></div>
 </div>
-<fieldset class="field"><legend>What are you most interested in?</legend><div class="checks"><label class="check"><input type="checkbox" name="services" value="Assessment Readiness Diagnostic" data-key="diagnostic"><span>Assessment Readiness Diagnostic</span></label><label class="check"><input type="checkbox" name="services" value="Impact Analysis &amp; Data Story" data-key="impact"><span>Impact Analysis &amp; Data Story</span></label><label class="check"><input type="checkbox" name="services" value="Measurement Design" data-key="strategy"><span>Measurement Design</span></label><label class="check"><input type="checkbox" name="services" value="Impact Monitoring" data-key="monitoring"><span>Impact Monitoring</span></label><label class="check"><input type="checkbox" name="services" value="Signature Program Evaluation" data-key="flagship"><span>Signature Program Evaluation</span></label><label class="check"><input type="checkbox" name="services" value="Keynote, webinar, or workshop" data-key="session"><span>Keynote, webinar, or workshop</span></label><label class="check"><input type="checkbox" name="services" value="Custom package" data-key="custom"><span>Custom package</span></label></div></fieldset>
-<div class="field">
+<div class="form__row">
+  <div class="field"><label for="f-phone">Phone <span class="opt">(optional)</span></label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+  <div class="field">
   <label for="f-budget">Budget range <span class="opt">(optional)</span></label>
   <select id="f-budget" name="budget">
     <option value="">Select one</option><option>Under $1,000</option><option>$1,000 to $10,000</option><option>$10,000 to $20,000</option><option>Above $20,000</option><option>I don&rsquo;t have a set budget</option>
   </select>
+</div>
 </div>
 <div class="field"><label for="f-msg">Tell us about your HIPs and goals <span class="req" aria-hidden="true">*</span></label><textarea id="f-msg" name="message" required></textarea></div>
 <div><button class="btn" type="submit">Send Message</button></div>
@@ -120,9 +118,13 @@
     button.textContent = "Sending\u2026";
 
     var data = new FormData(form);
-    var picked = data.getAll("services");
-    data.delete("services");
-    data.append("services", picked.length ? picked.join("; ") : "(none selected)");
+    // The Sheet has separate first- and last-name columns, so split the full name.
+    var name = String(data.get("full_name") || "").trim().replace(/\s+/g, " ");
+    var cut = name.lastIndexOf(" ");
+    data.delete("full_name");
+    data.append("first_name", cut > 0 ? name.slice(0, cut) : name);
+    data.append("last_name", cut > 0 ? name.slice(cut + 1) : "-");
+    data.append("services", "Contact form");
 
     // URL-encoded and with no custom headers, so the browser sends it straight to Apps Script.
     fetch(form.getAttribute("action"), { method: "POST", body: new URLSearchParams(data) })
