@@ -599,3 +599,33 @@ section[id], article[id] { scroll-margin-top: 110px; }
 @media (min-width: 821px) and (max-width: 1200px) {
   .hero:not(.hero--page) .hero__title { font-size: 5.8vw; line-height: 1.06; }
 }
+
+/* ---------- Home hero: light photo, dark text beside it ---------- */
+.hero--light { background: #fdf1de; }
+.hero--light .hero__title, .hero--light .link { color: var(--navy); }
+.hero--light .hero__title .accent { color: #c2410c; white-space: nowrap; }
+.hero--light .hero__lede { color: #3a3f4b; }
+@media (min-width: 821px) {
+  .hero--light .hero__img { object-position: 100% 100%; }
+  .hero--light .hero__content { right: auto; top: 0; width: 52%; padding: 0 0 0 64px; display: flex; flex-direction: column; justify-content: center; }
+  .hero.hero--light .hero__title { font-size: clamp(36px, 4.3vw, 56px); line-height: 1.06; }
+  .hero--light .hero__title > span:first-child { text-wrap: balance; }
+  .hero--light .hero__lede { font-size: 19px; line-height: 28px; }
+}
+/* Below 1200px the tower is smaller, on a backdrop that matches the panel, so it never sits under the text */
+@media (max-width: 1200px) {
+  .hero--light .hero__img {
+    height: auto; object-fit: fill;
+  }
+}
+@media (min-width: 821px) and (max-width: 1200px) {
+  .hero--light .hero__img { inset: auto 0 0 auto; width: 54%; }
+  .hero--light .hero__content { width: 46%; padding-left: 40px; }
+  .hero--light .hero__lede { font-size: 17px; line-height: 25px; }
+}
+@media (max-width: 820px) {
+  .hero--light { flex-direction: column; align-items: stretch; }
+  .hero--light .hero__content { padding: 36px 24px 8px; }
+  .hero--light picture { order: 2; }
+  .hero--light .hero__img { position: static; display: block; width: min(100%, 440px); margin: 0 auto; }
+}
