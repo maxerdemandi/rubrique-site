@@ -594,3 +594,8 @@ section[id], article[id] { scroll-margin-top: 110px; }
 .to-top.is-hidden { visibility: hidden; opacity: 0; }
 .site-footer .wrap { padding-bottom: 88px; }
 @media print { .to-top { display: none; } }
+
+/* Home headline keeps to two lines between tablet and desktop widths */
+@media (min-width: 821px) and (max-width: 1200px) {
+  .hero:not(.hero--page) .hero__title { font-size: 5.8vw; line-height: 1.06; }
+}
