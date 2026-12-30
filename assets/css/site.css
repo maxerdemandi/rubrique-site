@@ -623,3 +623,43 @@ section[id], article[id] { scroll-margin-top: 110px; }
   .hero--light .hero__img { position: static; order: 2; display: block; width: min(100%, 440px); height: auto; margin: 0 auto; }
 }
 @media (min-width: 821px) and (max-width: 920px) { .hero--light .hero__img { max-width: 42%; } }
+
+/* ---------- Home: questions, "Higher ed is changing" panel, phase list, founder ---------- */
+.hc__text p{font-size:17px;line-height:26px;color:var(--ink-3)}
+.qlist{list-style:none;margin:0 auto;padding:0;max-width:none}
+.qlist li{margin:0;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);font-size:18px;line-height:26px;text-align:left}
+.qlist li:first-child{border-top:0}
+.now .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}
+.now .nums>div{margin:0;padding:24px 20px;border:0;border-radius:16px;background:#fff;box-shadow:none;text-align:left}
+.now .nums .nhead{display:flex;align-items:center;gap:12px;min-height:52px}
+.now .nums .nico{display:flex;flex:none;align-items:center;justify-content:center;width:48px;height:48px;margin:0;border-radius:14px;color:#fff}
+.now .nums .nico svg{display:block;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.now .nums .nico--green{background:#1b7f42}
+.now .nums .nico--blue{background:#0a5fc4}
+.now .nums .nico--red{background:#c4262e}
+.now .nums .nico--orange{background:#c2500a}
+.now .nums strong{display:block;min-width:0;margin:0;color:#14284b;font-size:22px;line-height:26px;letter-spacing:-.02em}
+.now .nums .nico--green+strong{color:#1b7f42}
+.now .nums .nico--blue+strong{color:#0a5fc4}
+.now .nums .nico--red+strong{color:#c4262e}
+.now .nums .nico--orange+strong{color:#c2500a}
+.now .nums p{margin:10px 0 0;color:#3a3a3c;font-size:15px;line-height:1.4}
+.sig__head{max-width:920px;margin:0 auto 28px;text-align:center}
+.sig__head .lede{margin:14px auto 0;max-width:none}
+.sig ol{list-style:none;margin:0;padding:6px 28px;background:#fff;border-radius:24px}
+.sig li{margin:0;padding:0;border-top:1px solid var(--line)}
+.sig li:first-child{border-top:0}
+.sig li a{display:grid;grid-template-columns:160px minmax(0,1fr) auto 16px;align-items:center;gap:4px 20px;padding:18px 0;border:0;color:var(--ink);text-decoration:none}
+.sig li a:hover .ph__t{text-decoration:underline}
+.sig .ph__n{font-size:15px;line-height:22px;color:var(--ink-2)}
+.sig .ph__t{font-size:19px;line-height:26px;font-weight:600;color:var(--ink)}
+.sig .ph__d{font-size:15px;line-height:22px;color:var(--ink-2);white-space:nowrap}
+.sig .ph__a{font-size:20px;line-height:22px;color:var(--ink-2);text-align:right}
+@media (max-width:1000px){.now .nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.now .nums{grid-template-columns:minmax(0,1fr)}.sig ol{padding:4px 20px}.sig li a{grid-template-columns:minmax(0,1fr) 16px;padding:14px 0}.sig .ph__n,.sig .ph__t,.sig .ph__d{grid-column:1}.sig .ph__a{grid-column:2;grid-row:1 / span 3}}
+.fs{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center}
+.fs img{width:260px;aspect-ratio:1;object-fit:cover;object-position:center 12%;border-radius:var(--radius)}
+.fs .lede{margin:14px 0 10px}
+.cta__more{margin-top:22px;font-size:16px;color:var(--ink-3)}
+.ph__n{font-weight:700}
+@media (max-width:820px){.fs{grid-template-columns:minmax(0,1fr);gap:24px}}
