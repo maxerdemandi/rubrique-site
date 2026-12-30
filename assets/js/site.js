@@ -23,6 +23,20 @@
   var year = document.querySelector("[data-year]");
   if (year) { year.textContent = new Date().getFullYear(); }
 
+  /* ---- Back to top: shown once the visitor has scrolled ---- */
+  var top = document.querySelector(".to-top");
+  if (top) {
+    var showTop = function () { top.classList.toggle("is-hidden", window.scrollY < 200); };
+    window.addEventListener("scroll", showTop, { passive: true });
+    showTop();
+    top.addEventListener("click", function (e) {
+      e.preventDefault();
+      window.scrollTo(0, 0);
+      var brand = document.querySelector(".brand");
+      if (brand) { brand.focus({ preventScroll: true }); }
+    });
+  }
+
   /* ---- Links into an expandable phase or question open it ---- */
   function openFromHash() {
     var id = window.location.hash.slice(1);

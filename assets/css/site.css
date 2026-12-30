@@ -581,3 +581,16 @@ p { margin: 0; }
 .contact-box--page { width: 100%; max-height: none; overflow: visible; margin: 0; }
 section[id], article[id] { scroll-margin-top: 110px; }
 @media (max-width: 600px) { .phase-fold__line > span { display: none; } .phase-fold summary, .faq-fold summary { padding: 16px 20px; } .phase-fold__body { padding: 0 20px 22px; } .faq-fold.card > p { padding: 0 20px 20px; } }
+
+/* ---------- Back to top ---------- */
+.to-top {
+  position: fixed; right: 20px; bottom: 20px; z-index: 40;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: var(--navy); color: #fff; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+  display: flex; align-items: center; justify-content: center;
+}
+.to-top:hover { background: #26324f; }
+.to-top svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.to-top.is-hidden { visibility: hidden; opacity: 0; }
+.site-footer .wrap { padding-bottom: 88px; }
+@media print { .to-top { display: none; } }
